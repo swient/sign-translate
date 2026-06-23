@@ -1,3 +1,5 @@
+import os
+import glob
 from setuptools import find_packages, setup
 
 package_name = "sign_audio"
@@ -9,6 +11,11 @@ setup(
     data_files=[
         ("share/ament_index/resource_index/packages", ["resource/" + package_name]),
         ("share/" + package_name, ["package.xml"]),
+        *[
+            (os.path.join("share", package_name, os.path.dirname(f)), [f])
+            for f in glob.glob("models/**", recursive=True)
+            if os.path.isfile(f)
+        ],
     ],
     install_requires=["setuptools"],
     zip_safe=True,
@@ -22,6 +29,9 @@ setup(
         ],
     },
     entry_points={
-        "console_scripts": [],
+        "console_scripts": [
+            "voice_playback = sign_audio.voice_playback_node:main",
+            "speech_synthesizer = sign_audio.speech_synthesizer_node:main",
+        ],
     },
 )
