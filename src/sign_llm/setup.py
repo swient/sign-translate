@@ -1,3 +1,5 @@
+import os
+import glob
 from setuptools import find_packages, setup
 
 package_name = "sign_llm"
@@ -9,6 +11,7 @@ setup(
     data_files=[
         ("share/ament_index/resource_index/packages", ["resource/" + package_name]),
         ("share/" + package_name, ["package.xml"]),
+        (os.path.join("share", package_name, "config"), glob.glob(os.path.join("config", "*.txt"))),
     ],
     install_requires=["setuptools"],
     zip_safe=True,
@@ -22,6 +25,9 @@ setup(
         ],
     },
     entry_points={
-        "console_scripts": [],
+        "console_scripts": [
+            "llm_translator = sign_llm.llm_translator_node:main",
+            "llm_test_client = sign_llm.llm_test_client:main",
+        ],
     },
 )
