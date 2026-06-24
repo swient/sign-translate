@@ -1,3 +1,5 @@
+import os
+import glob
 from setuptools import find_packages, setup
 
 package_name = "sign_vision"
@@ -9,6 +11,10 @@ setup(
     data_files=[
         ("share/ament_index/resource_index/packages", ["resource/" + package_name]),
         ("share/" + package_name, ["package.xml"]),
+        (
+            os.path.join("share", package_name, "model"),
+            glob.glob(os.path.join("model", "*.pt")) + glob.glob(os.path.join("model", "*.engine")),
+        ),
     ],
     install_requires=["setuptools"],
     zip_safe=True,
@@ -22,6 +28,9 @@ setup(
         ],
     },
     entry_points={
-        "console_scripts": [],
+        "console_scripts": [
+            "sign_translator = sign_vision.sign_translator_node:main",
+            "sign_viewer = sign_vision.sign_viewer_node:main",
+        ],
     },
 )

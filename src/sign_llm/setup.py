@@ -27,7 +27,6 @@ setup(
     entry_points={
         "console_scripts": [
             "llm_translator = sign_llm.llm_translator_node:main",
-            "llm_test_client = sign_llm.llm_test_client:main",
         ],
     },
 )
